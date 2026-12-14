@@ -1,21 +1,823 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 	<head>
-		<title>extent's lair</title>
-		<script src="https://cdn.tailwindcss.com"></script>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#09090b" />
+		<title>Extent — Creative Developer</title>
+		<meta
+			name="description"
+			content="Portfolio of Extent, an independent creative developer building memorable digital experiences."
+		/>
+		<style>
+			:root {
+				--ink: #09090b;
+				--paper: #f4f1ea;
+				--acid: #c8ff34;
+				--violet: #9d8cff;
+				--line: rgba(244, 241, 234, 0.16);
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				margin: 0;
+				background: var(--ink);
+				color: var(--paper);
+				font-family: Arial, Helvetica, sans-serif;
+				overflow-x: hidden;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.grain {
+				position: fixed;
+				inset: 0;
+				z-index: 20;
+				pointer-events: none;
+				opacity: 0.035;
+				background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+			}
+
+			nav {
+				position: fixed;
+				top: 0;
+				left: 0;
+				z-index: 10;
+				width: 100%;
+				height: 84px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 0 5vw;
+				border-bottom: 1px solid var(--line);
+				background: rgba(9, 9, 11, 0.72);
+				backdrop-filter: blur(16px);
+			}
+
+			.logo {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				font-weight: 800;
+				letter-spacing: -0.04em;
+				text-transform: uppercase;
+			}
+
+			.logo-mark {
+				width: 38px;
+				height: 38px;
+				display: grid;
+				place-items: center;
+				border: 1px solid var(--paper);
+				border-radius: 50%;
+				font-size: 13px;
+			}
+
+			.nav-links {
+				display: flex;
+				align-items: center;
+				gap: 32px;
+				font-size: 13px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+			}
+
+			.nav-links a {
+				position: relative;
+			}
+
+			.nav-links a::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: -7px;
+				width: 100%;
+				height: 2px;
+				background: var(--acid);
+				transform: scaleX(0);
+				transform-origin: right;
+				transition: transform 180ms ease;
+			}
+
+			.nav-links a:hover::after {
+				transform: scaleX(1);
+				transform-origin: left;
+			}
+
+			.hero {
+				min-height: 100svh;
+				display: grid;
+				grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+				align-items: end;
+				gap: 4vw;
+				padding: 150px 5vw 64px;
+				position: relative;
+				overflow: hidden;
+			}
+
+			.hero::before {
+				content: "";
+				position: absolute;
+				width: 520px;
+				height: 520px;
+				right: 8%;
+				top: 18%;
+				border-radius: 50%;
+				background: var(--violet);
+				filter: blur(1px);
+				box-shadow: 0 0 120px rgba(157, 140, 255, 0.28);
+				animation: float 8s ease-in-out infinite;
+			}
+
+			.hero-content,
+			.hero-card {
+				position: relative;
+				z-index: 2;
+			}
+
+			.eyebrow {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin: 0 0 28px;
+				color: var(--acid);
+				font-family: "Courier New", monospace;
+				font-size: 13px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.16em;
+		 }
+
+			.eyebrow::before {
+				content: "";
+				width: 44px;
+				height: 1px;
+				background: currentColor;
+			}
+
+			h1 {
+				max-width: 900px;
+				margin: 0;
+				font-size: clamp(76px, 10.5vw, 170px);
+				line-height: 0.78;
+				letter-spacing: -0.075em;
+				text-transform: uppercase;
+			}
+
+			h1 span {
+				display: block;
+				margin-left: 0.58em;
+				color: transparent;
+				-webkit-text-stroke: 2px var(--paper);
+			}
+
+			.hero-bottom {
+				display: flex;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 28px;
+				margin-top: 46px;
+			}
+
+			.hero-bottom p {
+				max-width: 430px;
+				margin: 0;
+				color: rgba(244, 241, 234, 0.74);
+				font-size: 18px;
+				line-height: 1.55;
+			}
+
+			.round-button {
+				flex: 0 0 auto;
+				width: 112px;
+				height: 112px;
+				display: grid;
+				place-items: center;
+				border: 0;
+				border-radius: 50%;
+				background: var(--acid);
+				color: var(--ink);
+				font-size: 13px;
+				font-weight: 900;
+				text-transform: uppercase;
+				transform: rotate(-8deg);
+				transition: transform 220ms ease, background 220ms ease;
+			}
+
+			.round-button:hover {
+				transform: rotate(0deg) scale(1.08);
+				background: var(--paper);
+			}
+
+			.hero-card {
+				justify-self: end;
+				width: min(390px, 100%);
+				aspect-ratio: 4 / 5;
+				padding: 18px;
+				border: 1px solid rgba(244, 241, 234, 0.24);
+				border-radius: 180px 180px 24px 24px;
+				background: rgba(9, 9, 11, 0.12);
+				backdrop-filter: blur(4px);
+				transform: translateY(12px) rotate(2deg);
+			}
+
+			.hero-card-inner {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				padding: 40px 30px 28px;
+				border: 1px solid rgba(244, 241, 234, 0.44);
+				border-radius: 160px 160px 14px 14px;
+				text-align: center;
+			}
+
+			.orbit {
+				position: relative;
+				width: 150px;
+				height: 150px;
+				margin: 20px auto 0;
+				border: 1px solid var(--ink);
+				border-radius: 50%;
+				animation: spin 14s linear infinite;
+			}
+
+			.orbit::before,
+			.orbit::after {
+				content: "";
+				position: absolute;
+				width: 18px;
+				height: 18px;
+				border-radius: 50%;
+				background: var(--acid);
+				box-shadow: 0 0 24px var(--acid);
+			}
+
+			.orbit::before {
+				top: -9px;
+				left: calc(50% - 9px);
+			}
+
+			.orbit::after {
+				right: 4px;
+				bottom: 18px;
+				background: var(--ink);
+			}
+
+			.hero-card-inner strong {
+				font-size: clamp(34px, 4vw, 56px);
+				line-height: 0.9;
+				letter-spacing: -0.06em;
+				text-transform: uppercase;
+			}
+
+			.hero-card-inner small {
+				color: var(--ink);
+				font-family: "Courier New", monospace;
+				text-transform: uppercase;
+			}
+
+			.marquee {
+				display: flex;
+				overflow: hidden;
+				border-top: 1px solid var(--line);
+				border-bottom: 1px solid var(--line);
+				background: var(--acid);
+				color: var(--ink);
+			}
+
+			.marquee-track {
+				display: flex;
+				flex-shrink: 0;
+				align-items: center;
+				gap: 28px;
+				min-width: 100%;
+				padding: 16px 14px;
+				font-size: 16px;
+				font-weight: 900;
+				text-transform: uppercase;
+				animation: marquee 18s linear infinite;
+			}
+
+			.marquee-track span::after {
+				content: "✦";
+				margin-left: 28px;
+			}
+
+			main section {
+				padding: 120px 5vw;
+			}
+
+			.section-head {
+				display: flex;
+				align-items: end;
+				justify-content: space-between;
+				gap: 30px;
+				margin-bottom: 54px;
+			}
+
+			.section-head h2 {
+				margin: 0;
+				font-size: clamp(52px, 7vw, 104px);
+				line-height: 0.9;
+				letter-spacing: -0.07em;
+				text-transform: uppercase;
+			}
+
+			.section-number {
+				color: var(--acid);
+				font-family: "Courier New", monospace;
+			}
+
+			.projects {
+				background: var(--paper);
+				color: var(--ink);
+			}
+
+			.project-grid {
+				display: grid;
+				grid-template-columns: repeat(12, 1fr);
+				gap: 22px;
+			}
+
+			.project-card {
+				grid-column: span 7;
+				min-height: 520px;
+				position: relative;
+				display: flex;
+				align-items: end;
+				overflow: hidden;
+				border-radius: 8px;
+				background: #17171a;
+			}
+
+			.project-card:nth-child(2),
+			.project-card:nth-child(3) {
+				grid-column: span 5;
+				min-height: 520px;
+			}
+
+			.project-card:nth-child(3) {
+				grid-column: 8 / span 5;
+			}
+
+			.project-card:nth-child(4) {
+				grid-column: 1 / span 7;
+			}
+
+			.project-art {
+				position: absolute;
+				inset: 0;
+				transition: transform 500ms cubic-bezier(.2,.8,.2,1);
+			}
+
+			.project-card:hover .project-art {
+				transform: scale(1.035);
+			}
+
+			.art-one {
+				background:
+					radial-gradient(circle at 72% 38%, var(--acid) 0 6%, transparent 6.5%),
+					radial-gradient(circle at 72% 38%, transparent 0 17%, #2b2b30 17.5% 18.5%, transparent 19%),
+					linear-gradient(135deg, #7d69df 0%, #a89cfc 48%, #f0eee7 48.5%, #e2dfd4 100%);
+			}
+
+			.art-two {
+				background:
+					linear-gradient(25deg, transparent 48%, rgba(255,255,255,.18) 49%, transparent 50%),
+					repeating-linear-gradient(90deg, #ff5d45 0 36px, #ff806b 36px 72px);
+			}
+
+			.art-two::after {
+				content: "HUMAN";
+				position: absolute;
+				left: 50%;
+				top: 46%;
+				color: #ffe1d9;
+				font-size: clamp(64px, 8vw, 120px);
+				font-weight: 900;
+				letter-spacing: -0.09em;
+				transform: translate(-50%, -50%) rotate(-8deg);
+			}
+
+			.art-three {
+				background:
+					radial-gradient(circle at 50% 50%, #111 0 12%, transparent 12.5%),
+					repeating-radial-gradient(circle at 50% 50%, #c8ff34 0 18px, #b6ed31 19px 36px);
+			}
+
+			.art-four {
+				background:
+					linear-gradient(140deg, transparent 48%, rgba(255,255,255,.12) 49% 51%, transparent 52%),
+					linear-gradient(130deg, #0e6eff 0 45%, #71a7ff 45.5% 63%, #ddeaff 63.5%);
+			}
+
+			.project-meta {
+				position: relative;
+				z-index: 2;
+				width: 100%;
+				display: flex;
+				align-items: end;
+				justify-content: space-between;
+				gap: 20px;
+				padding: 28px;
+				color: white;
+				background: linear-gradient(transparent, rgba(0,0,0,.72));
+			}
+
+			.project-meta h3 {
+				margin: 0 0 6px;
+				font-size: clamp(28px, 3vw, 44px);
+				letter-spacing: -0.05em;
+				text-transform: uppercase;
+			}
+
+			.project-meta p {
+				margin: 0;
+				font-family: "Courier New", monospace;
+				font-size: 12px;
+				text-transform: uppercase;
+			}
+
+			.project-arrow {
+				width: 48px;
+				height: 48px;
+				display: grid;
+				flex: 0 0 auto;
+				place-items: center;
+				border: 1px solid white;
+				border-radius: 50%;
+				font-size: 20px;
+				transition: background 180ms ease, color 180ms ease;
+			}
+
+			.project-card:hover .project-arrow {
+				background: white;
+				color: var(--ink);
+			}
+
+			.about {
+				display: grid;
+				grid-template-columns: 0.8fr 1.2fr;
+				gap: 8vw;
+				align-items: start;
+			}
+
+			.about-copy {
+				max-width: 760px;
+			}
+
+			.about-copy h2 {
+				margin: 0 0 42px;
+				font-size: clamp(64px, 8vw, 118px);
+				line-height: 0.84;
+				letter-spacing: -0.075em;
+				text-transform: uppercase;
+			}
+
+			.about-copy h2 em {
+				color: var(--acid);
+				font-family: Georgia, serif;
+				font-weight: 400;
+				text-transform: none;
+			}
+
+			.about-copy > p {
+				max-width: 620px;
+				font-size: clamp(21px, 2.2vw, 34px);
+				line-height: 1.35;
+				letter-spacing: -0.025em;
+			}
+
+			.skill-list {
+				border-top: 1px solid var(--line);
+			}
+
+			.skill-row {
+				display: grid;
+				grid-template-columns: 70px 1fr auto;
+				align-items: center;
+				padding: 24px 0;
+				border-bottom: 1px solid var(--line);
+			}
+
+			.skill-row span:first-child {
+				color: var(--acid);
+				font-family: "Courier New", monospace;
+			}
+
+			.skill-row strong {
+				font-size: clamp(24px, 3vw, 44px);
+				letter-spacing: -0.04em;
+				text-transform: uppercase;
+			}
+
+			.skill-row small {
+				color: rgba(244, 241, 234, 0.48);
+				text-transform: uppercase;
+			}
+
+			footer {
+				min-height: 70svh;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				padding: 90px 5vw 36px;
+				background: var(--violet);
+				color: var(--ink);
+			}
+
+			.footer-top {
+				display: flex;
+				align-items: start;
+				justify-content: space-between;
+				gap: 30px;
+			}
+
+			footer h2 {
+				max-width: 1000px;
+				margin: 0;
+				font-size: clamp(70px, 11vw, 170px);
+				line-height: 0.78;
+				letter-spacing: -0.085em;
+				text-transform: uppercase;
+			}
+
+			.footer-link {
+				flex: 0 0 auto;
+				width: 150px;
+				height: 150px;
+				display: grid;
+				place-items: center;
+				border: 2px solid var(--ink);
+				border-radius: 50%;
+				font-weight: 900;
+				text-transform: uppercase;
+				transition: transform 220ms ease, background 220ms ease;
+			}
+
+			.footer-link:hover {
+				transform: rotate(10deg);
+				background: var(--acid);
+			}
+
+			.footer-bottom {
+				display: flex;
+				justify-content: space-between;
+				align-items: end;
+				padding-top: 30px;
+				border-top: 1px solid rgba(9,9,11,.35);
+				font-family: "Courier New", monospace;
+				font-size: 12px;
+				text-transform: uppercase;
+			}
+
+			@keyframes float {
+				0%, 100% { transform: translateY(0) rotate(0deg); }
+				50% { transform: translateY(-24px) rotate(5deg); }
+			}
+
+			@keyframes spin {
+				to { transform: rotate(360deg); }
+			}
+
+			@keyframes marquee {
+				to { transform: translateX(-100%); }
+		 }
+
+			@media (prefers-reduced-motion: reduce) {
+				html { scroll-behavior: auto; }
+				*, *::before, *::after {
+					animation-duration: 0.01ms !important;
+					animation-iteration-count: 1 !important;
+					transition-duration: 0.01ms !important;
+				}
+			}
+
+			@media (max-width: 900px) {
+				nav { height: 68px; }
+				.nav-links a:not(.nav-cta) { display: none; }
+				.hero {
+					min-height: auto;
+					grid-template-columns: 1fr;
+					padding-top: 120px;
+				}
+				.hero::before {
+					width: 420px;
+					height: 420px;
+					right: -180px;
+					top: 23%;
+				}
+				.hero-card {
+					display: none;
+				}
+				h1 { font-size: clamp(64px, 21vw, 130px); }
+				h1 span { margin-left: 0.25em; }
+				.hero-bottom { align-items: center; }
+				.project-card,
+				.project-card:nth-child(2),
+				.project-card:nth-child(3),
+				.project-card:nth-child(4) {
+					grid-column: 1 / -1;
+					min-height: 420px;
+				}
+				.about {
+					grid-template-columns: 1fr;
+					gap: 64px;
+				}
+				.footer-top { display: block; }
+				.footer-link {
+					width: 120px;
+					height: 120px;
+					margin: 50px 0 0 auto;
+				}
+			}
+
+			@media (max-width: 560px) {
+				nav { padding-inline: 20px; }
+				.logo-mark { width: 34px; height: 34px; }
+				.nav-links { gap: 0; }
+				.hero { padding: 112px 20px 44px; }
+				.hero-bottom p { font-size: 15px; }
+				.round-button {
+					width: 88px;
+					height: 88px;
+					font-size: 11px;
+				}
+				main section { padding: 82px 20px; }
+				.section-head { align-items: start; }
+				.project-card,
+				.project-card:nth-child(2),
+				.project-card:nth-child(3),
+				.project-card:nth-child(4) {
+					min-height: 360px;
+				}
+				.project-meta { padding: 20px; }
+				.project-arrow { width: 42px; height: 42px; }
+				.skill-row {
+					grid-template-columns: 44px 1fr;
+				}
+				.skill-row small { display: none; }
+				footer {
+					min-height: 58svh;
+					padding: 70px 20px 24px;
+				}
+				.footer-bottom {
+					align-items: start;
+					gap: 20px;
+				}
+			}
+		</style>
 	</head>
-	<body class="text-center bg-gray-100">
-		<h1 class="text-blue-500 font-sans font-bold">extent's lair</h1>
-		<p class="font-mono">This is a website I can show off to friends and family.</p>
-		<div>
-			<h2 class="font-medium text-blue-500 font-sans">About me</h2>
-			<p class="font-mono">Hello, I'm extent! I'm a web developer and I love creating cool websites.</p>
+	<body>
+		<div class="grain"></div>
+		<nav aria-label="Main navigation">
+			<a class="logo" href="#top" aria-label="Extent home">
+				<span class="logo-mark">EX</span>
+				<span>Extent</span>
+			</a>
+			<div class="nav-links">
+				<a href="#work">Work</a>
+				<a href="#about">About</a>
+				<a class="nav-cta" href="mailto:hello@extent.dev">Let’s talk ↗</a>
+			</div>
+		</nav>
+
+		<header class="hero" id="top">
+			<div class="hero-content">
+				<p class="eyebrow">Independent creative developer</p>
+				<h1>Digital <span>Craft</span></h1>
+				<div class="hero-bottom">
+					<p>I create bold websites and digital experiences that feel different, work beautifully, and stay memorable.</p>
+					<a class="round-button" href="#work">Explore<br />work</a>
+				</div>
+			</div>
+
+			<div class="hero-card" aria-label="Selected creative developer profile">
+				<div class="hero-card-inner">
+					<div class="orbit"></div>
+					<strong>Web<br />Developer</strong>
+					<small>Based everywhere ↗</small>
+				</div>
+			</div>
+		</header>
+
+		<div class="marquee" aria-hidden="true">
+			<div class="marquee-track">
+				<span>Creative development</span>
+				<span>Visual identity</span>
+				<span>Digital experiences</span>
+				<span>Front-end magic</span>
+			</div>
+			<div class="marquee-track">
+				<span>Creative development</span>
+				<span>Visual identity</span>
+				<span>Digital experiences</span>
+				<span>Front-end magic</span>
+			</div>
 		</div>
-		<div>
-			<button class="bg-sky-500 hover:bg-sky-700 rounded-md py-2 px-4 font-serif">Save changes</button>
-		</div>
-		<div>
-			<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_FDn1mHclnKGBTWcuVSYc_W-Nbp2MZY1BQfA6yGzcRQ&s=10" alt="look its the invisible hand" width="600" />
-		</div>
+
+		<main>
+			<section class="projects" id="work">
+				<div class="section-head">
+					<h2>Selected<br />work</h2>
+					<span class="section-number">(04 projects)</span>
+				</div>
+
+				<div class="project-grid">
+					<article class="project-card">
+						<div class="project-art art-one"></div>
+						<div class="project-meta">
+							<div>
+								<h3>Otherworld</h3>
+								<p>Art direction / Web design</p>
+							</div>
+							<span class="project-arrow">↗</span>
+						</div>
+					</article>
+
+					<article class="project-card">
+						<div class="project-art art-two"></div>
+						<div class="project-meta">
+							<div>
+								<h3>Human 01</h3>
+								<p>Brand system / Digital</p>
+							</div>
+							<span class="project-arrow">↗</span>
+						</div>
+					</article>
+
+					<article class="project-card">
+						<div class="project-art art-three"></div>
+						<div class="project-meta">
+							<div>
+								<h3>Signal</h3>
+								<p>Creative code / UI</p>
+							</div>
+							<span class="project-arrow">↗</span>
+						</div>
+					</article>
+
+					<article class="project-card">
+						<div class="project-art art-four"></div>
+						<div class="project-meta">
+							<div>
+								<h3>Blue Sky</h3>
+								<p>Identity / Experience</p>
+							</div>
+							<span class="project-arrow">↗</span>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<section class="about" id="about">
+				<div class="section-number">(About / 01)</div>
+				<div class="about-copy">
+					<h2>I make the internet <em>more interesting.</em></h2>
+					<p>Hello, I'm Extent — a web developer focused on design-led builds, playful interactions, and interfaces that people remember.</p>
+
+					<div class="skill-list" aria-label="Skills">
+						<div class="skill-row">
+							<span>01</span>
+							<strong>Development</strong>
+							<small>React / JS / CSS</small>
+						</div>
+						<div class="skill-row">
+							<span>02</span>
+							<strong>Creative direction</strong>
+							<small>Concept / Visual</small>
+						</div>
+						<div class="skill-row">
+							<span>03</span>
+							<strong>Interaction</strong>
+							<small>Motion / UX</small>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer id="contact">
+			<div class="footer-top">
+				<h2>Let’s make<br />something weird.</h2>
+				<a class="footer-link" href="mailto:hello@extent.dev">Start a project ↗</a>
+			</div>
+			<div class="footer-bottom">
+				<span>© 2026 Extent</span>
+				<a href="#top">Back to top ↑</a>
+			</div>
+		</footer>
 	</body>
 </html>
